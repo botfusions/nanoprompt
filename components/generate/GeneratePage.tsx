@@ -9,7 +9,7 @@ import { SizeSelector } from "./SizeSelector";
 import { ImagePreview } from "./ImagePreview";
 import { CreditBalance } from "./CreditBalance";
 import { CreditPackages } from "./CreditPackages";
-import { CREDIT_COSTS, CreditBalance as CreditBalanceType } from "@/src/lib/credits";
+import { CREDIT_COSTS, PAYMENTS_ENABLED, CreditBalance as CreditBalanceType } from "@/src/lib/credits";
 import { MODELS, ModelKey } from "@/src/lib/models";
 import { Wand2, Loader2, AlertCircle, X } from "lucide-react";
 import clsx from "clsx";
@@ -117,7 +117,11 @@ export function GeneratePage() {
       if (!res.ok) {
         if (res.status === 402) {
           setShowPackages(true);
-          setError("Yetersiz kredi. Lütfen kredi satın alın.");
+          setError(
+            PAYMENTS_ENABLED
+              ? "Yetersiz kredi. Lütfen kredi satın alın."
+              : "Yetersiz kredi. Ücretsiz kredi her gün yenilenir."
+          );
         } else {
           setError(data.error || "Görsel oluşturulamadı");
         }
@@ -190,7 +194,7 @@ export function GeneratePage() {
           </div>
           <CreditBalance
             credits={currentCredits}
-            onBuyCredits={() => setShowPackages(true)}
+            onBuyCredits={PAYMENTS_ENABLED ? () => setShowPackages(true) : undefined}
           />
         </div>
       </div>
@@ -207,7 +211,7 @@ export function GeneratePage() {
       )}
 
       {/* Kredi Paketleri Modal */}
-      {showPackages && (
+      {PAYMENTS_ENABLED && showPackages && (
         <div className="mb-8 rounded-none border-2 border-brand-purple bg-white p-6 shadow-neo-strong">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-black uppercase">Kredi Satın Al</h3>
@@ -288,13 +292,19 @@ export function GeneratePage() {
 
           {currentCredits < creditCost && !isGenerating && prompt.trim() && (
             <p className="text-center text-sm font-bold text-red-500">
-              Yetersiz kredi!{" "}
-              <button
-                onClick={() => setShowPackages(true)}
-                className="underline"
-              >
-                Kredi satın alın
-              </button>
+              {PAYMENTS_ENABLED ? (
+                <>
+                  Yetersiz kredi!{" "}
+                  <button
+                    onClick={() => setShowPackages(true)}
+                    className="underline"
+                  >
+                    Kredi satın alın
+                  </button>
+                </>
+              ) : (
+                "Yetersiz kredi! Ücretsiz kredi her gün yenilenir."
+              )}
             </p>
           )}
         </div>

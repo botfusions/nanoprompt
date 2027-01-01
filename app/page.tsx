@@ -1,5 +1,6 @@
 import { getAllPrompts } from "@/src/data/prompts";
 import HomeClient from "./HomeClient";
+import { isVideoPrompt } from "@/src/data/filter";
 
 export const revalidate = 3600; // ISR: 1 saatte bir revalidate, gereksiz DB ve ISR yazımını önle
 
@@ -55,7 +56,7 @@ function ItemListJsonLd() {
 const INITIAL_PAGE_SIZE = 32;
 
 export default async function Home() {
-  const prompts = await getAllPrompts();
+  const prompts = (await getAllPrompts()).filter((p) => !isVideoPrompt(p));
 
   return (
     <>
