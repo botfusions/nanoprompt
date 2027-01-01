@@ -1,10 +1,11 @@
-Status: active - get Cenk's yes to merge the PR from `fix/park-payments-split-video-feed`, then check the live homepage
+Status: active - build the approved "adapt this prompt" tool and remove login on branch `feat/adapt-tool-no-login` (plan below), Sonnet implements, main session reviews
 
 # NANO PROMPT STUDYO V2 — Session handoff (2027-01-01)
 
 ## Session 2027-01-01: site review, payments parked, video feed split
 
-### Changed (branch `fix/park-payments-split-video-feed`, PR open, not merged, not live)
+### Changed (PR 18 merged 2027-01-01 with Cenk's yes, merge commit `8735641`, live)
+- Live check after the production deploy: homepage 0 video cards, counter 5213; `/kategori/video` 200 with video cards; purchase POST 503; `/generate` has no `AggregateOffer`.
 - Payments parked behind one flag: `PAYMENTS_ENABLED = false` in `src/lib/credits.ts`. Set it to `true` to bring the purchase flow back.
   - `app/api/credits/purchase/route.ts` returns 503 "Ödeme şu an kapalı" while the flag is off.
   - `components/generate/GeneratePage.tsx` and `CreditBalance.tsx` hide the "+ Kredi Al" button, the package box and the "Kredi satın alın" link. A user without credits sees "Ücretsiz kredi her gün yenilenir".
@@ -41,12 +42,43 @@ Corrections to older notes in this file and in the plan files:
 - `PLAN-GEO-SEO.md` says GPTBot is allowed; the live `robots.txt` blocks it.
 - `public/llms.txt` says "3700+" prompts and "Flux, SDXL"; README says 5464.
 
+### Approved plan (Cenk, 2027-01-01): "adapt this prompt" tool, no login, no generation
+Goal: the site is a free prompt archive without accounts. A visitor reads a prompt, copies it, or adapts it. The site generates no image and spends no money.
+
+Cenk's answers: new work starts from main after PR 18 (done); old login, credit and generator code is parked, not deleted (delete later as a separate cleanup); the "Promptunu Ekle" section goes away together with login.
+
+How the tool works (v1):
+- Page stays at `/generate`. The visitor types subject and setting and picks style, camera, light, atmosphere, colour palette and aspect ratio from text chips (no thumbnails in v1).
+- Output is an English instruction block plus the card's original prompt as the reference. Labels are Turkish. Plain string composition in the browser, no model call, no API request.
+- A card opens the tool with `/generate#ref=<display number>`; the tool fetches the full prompt client-side (`/api/prompts?q=%23<number>&limit=1` already supports this). Today `components/PromptCard.tsx:380` puts the whole prompt in the URL and `app/prompt/[id]/page.tsx:188` cuts it to 200 characters.
+- Option names and fragments are our own wording. Idea source is prompt.stuqio.com (structure only; do not copy its titles, prompts, images or option texts).
+- Image prompts only in v1; video cards get no adapt button.
+
+Work list:
+1. Compose function + new `/generate` page (`app/generate/page.tsx`: export `generateMetadata`, rewrite JSON-LD `featureList`; `GenerateClient.tsx`; `components/generate/*`).
+2. Entry points: `components/Header.tsx:29`, `components/PromptCard.tsx:380`, `app/prompt/[id]/page.tsx:188`.
+3. Remove login and signup from the UI: `AuthButton` in the header, `/login` and `/register` redirect to `/`, the blur and "Promptu görmek için giriş yapın" gate in `PromptCard.tsx` (about lines 300-330) so prompts are readable by everyone, `GhostSignupModal`, `AddPromptSection`. Drop `/login` and `/register` from `app/sitemap.ts`.
+4. Park the old routes behind flags so they return 503: `/api/generate`, `/api/generate/prompt-enhance`, `/api/credits`, and the items in `SECURITY-FINDINGS.local.md`.
+5. Copy that still promises generation or credits: `app/layout.tsx` description and keywords, `public/llms.txt`, the "3 kredi" texts.
+6. Out of scope: PayTR and credit sentences on `/kosullar`, `/gizlilik`, `/hakkimizda`; Supabase credit and user tables; removing dependencies.
+
+Done means: no login or signup button; prompt text readable without login; card button opens the tool with the full prompt; output English; using the tool sends no request to `/api/generate*` or `/api/credits`; those routes return 503; `/generate` has its own title and canonical; `npx tsc --noEmit` and the Vercel build pass; mobile layout checked with the built-in browser's mobile preset (mobile has not been seen at all yet).
+
+Checks to run: an assert-based script for the compose function (no test runner in the repo, add no dependency); curl on the parked routes; local dev server via `.claude/launch.json` (`aitasvir-dev`, port 3077).
+
+Process: Sonnet subagent implements from a five-part brief, the main session reads the diff and re-runs the checks (Cenk: "sen iş yapma, Sonnet'i yönlendir"). Run the `codex-review` skill before the PR. The repo is PUBLIC: keep PR and commit text neutral about why routes close. Push a branch and open a PR; merge only after Cenk's yes. Estimate given to Cenk: about 3 hours.
+
+### Other notes from 2027-01-01
+- Vercel: the second project `nanoprompt-j6gt` shows "Deployment Blocked: the project was paused" on every push (read in the Vercel dashboard). It is not caused by our changes. The real project is `nanoprompt`. Vercel Web Analytics is not enabled on either.
+- Vercel preview URLs need a Vercel login. Vercel is signed in inside BrowserOS neo (Cenk), not in Chrome.
+- Antigravity was generating images for 25 image-less cards in this same folder; its image quota ran out and it is waiting (Cenk, 2027-01-01). Do not touch `public/images/`, `scripts/image_generation_queue.json`, `scripts/sync_image_to_card.js`, `scripts/check_queue_status.js`; expect new untracked files there.
+- Ideas taken from prompt.stuqio.com and not started: a curated front selection, a unique Turkish name per card, an EN/TR toggle (prompt stays English), tags, aspect ratio, "similar prompts", Turkish slugs, own-hosted resized images.
+
 ### Next steps
-1. Cenk's yes, then merge the PR; check the live homepage (no video cards, counter 5213) and `/generate` (no buy button).
-2. Work through `SECURITY-FINDINGS.local.md` with Cenk, in its order.
-3. Decide with Cenk whether the generator stays open.
-4. Small visible bugs above (metadata export, Turkish characters, christmas category).
-5. Ideas not started: analytics without cookies; Turkish title, description and category per card; copy images to own storage; prompt pages into the sitemap only after titles are fixed; a steady import of new prompts (last card is dated 2026-10-24).
+1. Brief the Sonnet subagent for work list items 1-5 on `feat/adapt-tool-no-login`, then review and verify.
+2. `codex-review`, PR, Cenk's yes, merge, live check.
+3. Small visible bugs above (Turkish characters, christmas category).
+4. Later: analytics without cookies; Turkish name, description and category per card; images to own storage; prompt pages into the sitemap only after titles are fixed; steady import of new prompts (last card is dated 2026-10-24).
 
 ---
 
