@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { GenerateClient } from "./GenerateClient";
+import { PAYMENTS_ENABLED } from "@/src/lib/credits";
 
 // ?prompt= ile açılan sayfalar kullanıcıya özel üretim ekranıdır —
 // 64+ duplicate-URLvaryantının indexlenmesini engellemek için noindex.
@@ -85,13 +86,15 @@ function JsonLd() {
       "AI ile saniyeler içinde profesyonel görsel ve videolar oluşturun. Flux, SDXL ve yapay zeka video modelleri desteği.",
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Web",
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "TRY",
-      lowPrice: "99.90",
-      highPrice: "999.90",
-      offerCount: 3,
-    },
+    ...(PAYMENTS_ENABLED ? {
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "TRY",
+        lowPrice: "99.90",
+        highPrice: "999.90",
+        offerCount: 3,
+      },
+    } : {}),
     featureList: [
       "AI görsel oluşturma",
       "AI video oluşturma",

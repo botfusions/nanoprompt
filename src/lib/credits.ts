@@ -2,6 +2,7 @@ import { supabase } from './supabase';
 
 export const INITIAL_FREE_CREDITS = 3;
 export const DAILY_REFILL_CREDITS = 2;
+export const PAYMENTS_ENABLED = false; // payments parked 2027-01-01; set true to bring the purchase flow back
 
 export const CREDIT_COSTS: Record<string, number> = {
   'flux-schnell': 1,

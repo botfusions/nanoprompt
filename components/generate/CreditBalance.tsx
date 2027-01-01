@@ -5,7 +5,7 @@ import clsx from "clsx";
 
 interface CreditBalanceProps {
   credits: number;
-  onBuyCredits: () => void;
+  onBuyCredits?: () => void;
 }
 
 export function CreditBalance({ credits, onBuyCredits }: CreditBalanceProps) {
@@ -21,12 +21,14 @@ export function CreditBalance({ credits, onBuyCredits }: CreditBalanceProps) {
         <span className="font-black text-lg">{credits}</span>
         <span className="text-xs font-bold uppercase">kredi</span>
       </div>
-      <button
-        onClick={onBuyCredits}
-        className="rounded-none border-2 border-black bg-white px-3 py-2 font-bold text-xs uppercase shadow-neo hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all"
-      >
-        + Kredi Al
-      </button>
+      {onBuyCredits && (
+        <button
+          onClick={onBuyCredits}
+          className="rounded-none border-2 border-black bg-white px-3 py-2 font-bold text-xs uppercase shadow-neo hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all"
+        >
+          + Kredi Al
+        </button>
+      )}
     </div>
   );
 }

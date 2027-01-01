@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createPayTRPayment, getPackageById } from '@/src/lib/payment';
+import { PAYMENTS_ENABLED } from '@/src/lib/credits';
 
 export async function POST(request: NextRequest) {
+  if (!PAYMENTS_ENABLED) {
+    return NextResponse.json({ error: 'Ödeme şu an kapalı' }, { status: 503 });
+  }
+
   try {
     const { userId, email, packageId } = await request.json();
 
