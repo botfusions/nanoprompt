@@ -23,6 +23,8 @@ Branch `feat/adapt-tool-no-login`, commit `28920cd`, PR https://github.com/botfu
 - Built-in browser, desktop and 375 px: tool loads prompt 12 from `#ref=12`, chips and fields change the output, a card link opens the right prompt, header link clears the reference, `#ref=0` loads nothing, no horizontal scroll.
 - Review: Codex CLI hung for over 12 minutes with no output and was stopped. The review ran with Gemini through `agy` (`--mode plan --sandbox`) on a scratch copy of the diff and the changed files, two rounds. Round 1: one finding fixed (stale reference after the header link), two small ones fixed (`#ref=0`, accessible name of the header link). Round 2: no high or medium finding.
 
+- Text review of the new Turkish copy by the `metin-bakis` agent: one unsourced usage claim in the blog post and the lines that implied video prompts can be adapted were reworded; the "Gün batımı" option now sends "warm sunset light". Left as is: the blog post has no Turkish characters (whole post, older than this work).
+
 ### Not checked / left as is
 - Vercel preview and the live site.
 - `AuthProvider` still wraps the app in `app/layout.tsx`, so the auth SDK loads on every page. Separate cleanup.

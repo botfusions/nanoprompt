@@ -1,12 +1,12 @@
 # AITASVIR STUDYO
 
-> AI gorsel ve video promptlari koleksiyonu. Promptlari ucretsiz okuyun, kopyalayin ve kendi konunuza uyarlayin.
+> AI gorsel ve video promptlari koleksiyonu. Promptlari ucretsiz okuyun ve kopyalayin, gorsel promptlarini kendi konunuza uyarlayin.
 
 ## Site Ozeti
 
 AITASVIR STUDYO, yapay zeka ile gorsel ve video olusturmak icin hazir prompt sablonlari sunan bir platformdur. 6000+ prompt iceren koleksiyonumuzda fotografcilik, portre, logo, moda, 3D, illüstrasyon ve daha fazla kategori bulunmaktadir.
 
-Sitedeki prompt uyarlama araci ile bir promptu kendi konunuza, mekaniniza ve stilinize gore duzenleyebilirsiniz. Site gorsel uretmez; promptlar herhangi bir gorsel modelinde kullanilabilir. Uyelik gerekmez.
+Sitedeki prompt uyarlama araci ile bir promptu kendi konunuza, mekaniniza ve stilinize gore duzenleyebilirsiniz. Site gorsel veya video uretmez; promptlari kullandiginiz yapay zeka modeline yapistirabilirsiniz. Uyelik gerekmez.
 
 ## Temel Ozellikler
 

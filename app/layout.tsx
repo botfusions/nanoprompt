@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | AITASVIR STUDYO",
   },
   description:
-    "Yapay zeka görsel ve video promptları koleksiyonu. Promptları ücretsiz okuyun, kopyalayın ve kendi konunuza uyarlayın.",
+    "Yapay zeka görsel ve video promptları koleksiyonu. Promptları ücretsiz okuyun ve kopyalayın, görsel promptlarını kendi konunuza uyarlayın.",
   keywords: [
     "yapay zeka prompt",
     "aitasvir",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     siteName: "AITASVIR STUDYO",
     title: "AITASVIR STUDYO V2 - Yapay Zeka Görsel & Video Promptları",
     description:
-      "Yapay zeka görsel ve video promptları koleksiyonu. Promptları ücretsiz okuyun, kopyalayın ve kendi konunuza uyarlayın.",
+      "Yapay zeka görsel ve video promptları koleksiyonu. Promptları ücretsiz okuyun ve kopyalayın, görsel promptlarını kendi konunuza uyarlayın.",
   },
   twitter: {
     card: "summary_large_image",
@@ -108,7 +108,7 @@ function WebSiteJsonLd() {
     name: "AITASVIR STUDYO",
     url: "https://www.aitasvir.com",
     description:
-      "Yapay zeka gorsel ve video promptlari koleksiyonu. Promptlari ucretsiz okuyun, kopyalayin ve kendi konunuza uyarlayin.",
+      "Yapay zeka gorsel ve video promptlari koleksiyonu. Promptlari ucretsiz okuyun ve kopyalayin, gorsel promptlarini kendi konunuza uyarlayin.",
     inLanguage: "tr-TR",
     potentialAction: {
       "@type": "SearchAction",

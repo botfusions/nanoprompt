@@ -20,7 +20,7 @@ export const ADAPT_OPTIONS = {
     { label: "Makro", value: "macro lens, extreme surface detail" },
   ],
   light: [
-    { label: "Gün batımı", value: "warm golden hour sunlight, long shadows" },
+    { label: "Gün batımı", value: "warm sunset light, long shadows" },
     { label: "Yumuşak gün ışığı", value: "soft diffused daylight" },
     { label: "Stüdyo", value: "three-point studio lighting" },
     { label: "Ters ışık", value: "strong backlight with a glowing rim" },
