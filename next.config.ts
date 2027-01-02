@@ -77,6 +77,12 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   reactCompiler: true,
+  async redirects() {
+    return [
+      { source: '/login', destination: '/', permanent: false },
+      { source: '/register', destination: '/', permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

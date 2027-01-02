@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Github, Languages, HelpCircle } from "lucide-react";
-import { AuthButton } from "./AuthButton";
 
 export function Header() {
   return (
@@ -27,10 +26,11 @@ export function Header() {
           </Link>
           <Link
             href="/generate"
+            aria-label="Prompt Uyarla"
             className="bg-brand-purple text-white border-2 border-brand-black px-4 py-2 shadow-neo font-black text-sm uppercase tracking-wider hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all rounded-none flex items-center gap-2"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v2m0 14v2M5.636 5.636l1.414 1.414m9.9 9.9l1.414 1.414M3 12h2m14 0h2M5.636 18.364l1.414-1.414m9.9-9.9l1.414-1.414"/><circle cx="12" cy="12" r="4"/></svg>
-            Oluştur
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v2m0 14v2M5.636 5.636l1.414 1.414m9.9 9.9l1.414 1.414M3 12h2m14 0h2M5.636 18.364l1.414-1.414m9.9-9.9l1.414-1.414"/><circle cx="12" cy="12" r="4"/></svg>
+            <span className="hidden sm:inline">Prompt</span>Uyarla
           </Link>
           <a
             href="https://github.com"
@@ -47,7 +47,6 @@ export function Header() {
             <Languages className="w-4 h-4" />
             <span>TR</span>
           </div>
-          <AuthButton />
         </div>
       </div>
 

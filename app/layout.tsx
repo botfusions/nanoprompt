@@ -21,23 +21,21 @@ export const metadata: Metadata = {
     template: "%s | AITASVIR STUDYO",
   },
   description:
-    "En iyi yapay zeka (AI) görsel ve video oluşturma promptları koleksiyonu. Flux, SDXL ve AI video modelleri ile doğrudan promptlardan imaj ve video üretin.",
+    "Yapay zeka görsel ve video promptları koleksiyonu. Promptları ücretsiz okuyun ve kopyalayın, görsel promptlarını kendi konunuza uyarlayın.",
   keywords: [
     "yapay zeka prompt",
     "aitasvir",
     "ai tasvir",
     "AI prompt",
     "image prompt",
-    "AI görsel oluşturucu",
-    "AI video oluşturucu",
     "video promptları",
-    "yapay zeka video üretimi",
     "prompt koleksiyonu",
     "Flux AI",
     "SDXL",
     "text to image",
     "text to video",
     "görsel prompt",
+    "prompt uyarlama",
   ],
   authors: [{ name: "AITASVIR STUDYO" }],
   creator: "AITASVIR STUDYO",
@@ -56,12 +54,12 @@ export const metadata: Metadata = {
     siteName: "AITASVIR STUDYO",
     title: "AITASVIR STUDYO V2 - Yapay Zeka Görsel & Video Promptları",
     description:
-      "En iyi yapay zeka (AI) görsel ve video oluşturma promptları. Ücretsiz kredilerle doğrudan promptlardan imaj ve video üretmeye başlayın.",
+      "Yapay zeka görsel ve video promptları koleksiyonu. Promptları ücretsiz okuyun ve kopyalayın, görsel promptlarını kendi konunuza uyarlayın.",
   },
   twitter: {
     card: "summary_large_image",
     title: "AITASVIR STUDYO V2",
-    description: "Yapay zeka görsel ve video promptları ve üretim platformu.",
+    description: "Yapay zeka görsel ve video promptları koleksiyonu.",
   },
   robots: {
     index: true,
@@ -92,7 +90,7 @@ function OrganizationJsonLd() {
     },
     sameAs: [],
     description:
-      "AITASVIR STUDYO - AI gorsel ve video olusturma promptlari koleksiyonu. 3700+ hazir prompt ile yapay zeka gorsel uretimi.",
+      "AITASVIR STUDYO - AI gorsel ve video promptlari koleksiyonu. 6000+ hazir prompt, ucretsiz ve uyeliksiz.",
   };
 
   return (
@@ -110,7 +108,7 @@ function WebSiteJsonLd() {
     name: "AITASVIR STUDYO",
     url: "https://www.aitasvir.com",
     description:
-      "En iyi yapay zeka gorsel ve video olusturma promptlari koleksiyonu. Flux, SDXL ve AI video modelleri ile dogrudan promptlardan imaj ve video uretin.",
+      "Yapay zeka gorsel ve video promptlari koleksiyonu. Promptlari ucretsiz okuyun ve kopyalayin, gorsel promptlarini kendi konunuza uyarlayin.",
     inLanguage: "tr-TR",
     potentialAction: {
       "@type": "SearchAction",

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { MAINTENANCE_API_ENABLED } from '@/src/lib/flags';
 import { sendTelegramAlert } from '@/src/lib/security';
 
 /**
@@ -7,6 +8,10 @@ import { sendTelegramAlert } from '@/src/lib/security';
  * Erişen IP anında raporlanır.
  */
 export async function GET(req: NextRequest) {
+    if (!MAINTENANCE_API_ENABLED) {
+        return NextResponse.json({ error: 'Bu özellik şu an kapalı' }, { status: 503 });
+    }
+
     const ip = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown';
     const userAgent = req.headers.get('user-agent') || 'unknown';
 
@@ -33,5 +38,9 @@ export async function GET(req: NextRequest) {
 
 // POST için de aynısını yapalım
 export async function POST(req: NextRequest) {
+    if (!MAINTENANCE_API_ENABLED) {
+        return NextResponse.json({ error: 'Bu özellik şu an kapalı' }, { status: 503 });
+    }
+
     return GET(req);
 }

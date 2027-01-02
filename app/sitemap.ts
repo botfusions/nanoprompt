@@ -66,18 +66,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     },
     {
-      url: `${BASE_URL}/login`,
-      lastModified: lastUpdated,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/register`,
-      lastModified: lastUpdated,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
       url: `${BASE_URL}/blog`,
       lastModified: lastUpdated,
       changeFrequency: "weekly",

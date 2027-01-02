@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AddPromptSection } from "@/components/AddPromptSection";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { PromptGrid } from "@/components/PromptGrid";
 import { SearchBar } from "@/components/SearchBar";
@@ -117,8 +116,6 @@ export default function HomeClient({ initialPrompts, initialTotal }: HomeClientP
             />
 
             <main className="container mx-auto px-4 flex-grow relative z-0">
-                <AddPromptSection />
-
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
                     <div className="font-mono font-bold text-lg md:text-xl bg-brand-yellow border-2 border-brand-black px-2 md:px-3 py-1 min-h-[2rem] shadow-neo">
                         <span className="hidden md:inline">TOPLAM: </span>

@@ -1,9 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { GENERATOR_ENABLED } from '@/src/lib/flags';
 import { generateImage, MODELS, ModelKey } from '@/src/lib/replicate';
 import { getOrCreateCreditBalance, deductCredits, CREDIT_COSTS } from '@/src/lib/credits';
 import { supabase } from '@/src/lib/supabase';
 
 export async function POST(request: NextRequest) {
+  if (!GENERATOR_ENABLED) {
+    return NextResponse.json({ error: 'Bu özellik şu an kapalı' }, { status: 503 });
+  }
+
   try {
     const body = await request.json();
     const { prompt, model, width, height, negativePrompt, userId } = body;

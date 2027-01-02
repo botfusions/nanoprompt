@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cache } from "react";
 import { Bot } from "lucide-react";
 import { getAllPrompts } from "@/src/data/prompts";
+import { isVideoPrompt } from "@/src/data/filter";
 import { CopyButton } from "./CopyButton";
 import { cn } from "@/lib/utils";
 import { resolvePromptModel } from "@/lib/modelHelper";
@@ -184,12 +185,14 @@ export default async function PromptDetailPage({ params }: Props) {
             {/* Actions */}
             <div className="flex gap-3">
               <CopyButton text={prompt.prompt || ""} />
-              <Link
-                href={`/generate?prompt=${encodeURIComponent(prompt.prompt?.slice(0, 200) || "")}`}
-                className="bg-brand-purple text-white font-bold px-6 py-3 border-2 border-brand-black shadow-neo hover:-translate-y-0.5 transition-transform text-sm"
-              >
-                Gorsel Olustur
-              </Link>
+              {prompt.displayNumber && !isVideoPrompt(prompt) ? (
+                <Link
+                  href={`/generate#ref=${prompt.displayNumber}`}
+                  className="bg-brand-purple text-white font-bold px-6 py-3 border-2 border-brand-black shadow-neo hover:-translate-y-0.5 transition-transform text-sm"
+                >
+                  Promptu Uyarla
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>
