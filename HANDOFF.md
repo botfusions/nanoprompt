@@ -1,6 +1,43 @@
-Status: active - build the approved "adapt this prompt" tool and remove login on branch `feat/adapt-tool-no-login` (plan below), Sonnet implements, main session reviews
+Status: active - PR 19 (adapt tool, no login) is open and waits for Cenk's yes; then merge, live check
 
 # NANO PROMPT STUDYO V2 — Session handoff (2027-01-01)
+
+## Session 2027-01-02: adapt tool built, login removed (PR 19 open, not merged)
+
+Branch `feat/adapt-tool-no-login`, commit `28920cd`, PR https://github.com/botfusions/nanoprompt/pull/19. Nothing is live yet.
+
+### Changed
+- `/generate` is the "Prompt Uyarlama Aracı": `components/generate/AdaptTool.tsx` (client) + `lib/adaptPrompt.ts` (`ADAPT_OPTIONS`, `composeAdaptedPrompt`, no imports, no model call). Self-check: `node scripts/check_adapt_prompt.mjs`.
+- Cards (`components/PromptCard.tsx`) and `app/prompt/[id]/page.tsx` link to `/generate#ref=<display number>`; video prompts get no link.
+- Reference lookup: `/api/prompts?q=#N` matches substrings, so the tool asks for the zero-padded 5-digit number with `limit=100` and picks the item whose `displayNumber` equals N. The `limit=1` form written in the plan below is wrong (a query for #12 returned #5512 first).
+- The hash is read with `useSyncExternalStore`. The Next router removes a hash with `pushState`, which fires no `hashchange`, so the tool also listens to the Navigation API (`currententrychange`). Browsers without that API keep the old reference on screen until reload.
+- Login removed from the UI: `AuthButton` out of the header, `AddPromptSection` out of the homepage, blur gate and signup modal out of `PromptCard`. `/login` and `/register` redirect to `/` in `next.config.ts` (temporary redirects; the page files stay) and left the sitemap.
+- Card copy is now a plain clipboard write. The old per-day copy limit is gone with it (Cenk has to know).
+- Parked routes answer 503: `GENERATOR_ENABLED` and `MAINTENANCE_API_ENABLED` in `src/lib/flags.ts`, both `false`. Set a flag to `true` to bring its group back.
+- Copy: `app/layout.tsx` description, keywords and JSON-LD; `app/generate/page.tsx` metadata and JSON-LD; `public/llms.txt` (now "6000+"); the credit mentions in the blog post `flux-vs-sdxl-model-karsilastirmasi`.
+- Header button text is "Prompt Uyarla" ("Uyarla" under 640 px); page title "Prompt Uyarlama Aracı". Both chosen by the agent, not by Cenk.
+
+### Checked (local)
+- Assert script passes; `npx tsc --noEmit` and `npx next build` exit 0; eslint on the changed files 0 errors.
+- Dev server on port 3077: parked routes 503, `/login` and `/register` redirect to `/`, `/api/prompts` 200.
+- Built-in browser, desktop and 375 px: tool loads prompt 12 from `#ref=12`, chips and fields change the output, a card link opens the right prompt, header link clears the reference, `#ref=0` loads nothing, no horizontal scroll.
+- Review: Codex CLI hung for over 12 minutes with no output and was stopped. The review ran with Gemini through `agy` (`--mode plan --sandbox`) on a scratch copy of the diff and the changed files, two rounds. Round 1: one finding fixed (stale reference after the header link), two small ones fixed (`#ref=0`, accessible name of the header link). Round 2: no high or medium finding.
+
+### Not checked / left as is
+- Vercel preview and the live site.
+- `AuthProvider` still wraps the app in `app/layout.tsx`, so the auth SDK loads on every page. Separate cleanup.
+- With login gone there is no sign-in path for the admin pages.
+- A failed `/api/prompts` request shows "Prompt bulunamadı."; the status texts have no live region; the reference box is not keyboard-focusable.
+- Old links of the form `/generate?prompt=...` open the tool empty.
+- `public/llms.txt` still lists the auth provider in its stack line; the blog post still has model timing claims.
+- On mobile the header help button and the TR box are clipped off-screen (was like this before the change).
+- `gemini` CLI is not installed on this machine; `agy` is, and it refuses shell commands in print mode, so the prompt must tell it to use only its file-read tool.
+
+### Next steps
+1. Cenk's yes on PR 19, then merge (repo is public), live check: homepage has no login button, a card link opens the tool, parked routes 503.
+2. Ask Cenk once whether to run `kalite-denetimi` before it goes live.
+3. Small visible bugs listed under "Open findings" below.
+4. Later: remove `AuthProvider` and the parked code; analytics without cookies; Turkish name, description and category per card.
 
 ## Session 2027-01-01: site review, payments parked, video feed split
 
