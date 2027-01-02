@@ -1,10 +1,21 @@
-Status: active - PR 19 (adapt tool, no login) is open and waits for Cenk's yes; then merge, live check
+Status: active - PR 19 (adapt tool, no login) is merged and live; next: update next to 16.5.3 in its own PR, then the items in the local QUALITY_REPORT.md
 
 # NANO PROMPT STUDYO V2 — Session handoff (2027-01-01)
 
-## Session 2027-01-02: adapt tool built, login removed (PR 19 open, not merged)
+## Session 2027-01-02: adapt tool built, login removed (PR 19 merged, live)
 
-Branch `feat/adapt-tool-no-login`, commit `28920cd`, PR https://github.com/botfusions/nanoprompt/pull/19. Nothing is live yet.
+Branch `feat/adapt-tool-no-login`, PR https://github.com/botfusions/nanoprompt/pull/19, merged on 2027-01-02 19:44 TRT with Cenk's yes, merge commit `496d5e1`. Live on aitasvir.com.
+
+### Checked (live, after the deploy of `496d5e1`)
+- Parked routes answer 503; `/login` and `/register` redirect to `/`; `/api/prompts` answers 200.
+- Homepage has no login text and no "Promptunu Ekle"; 32 cards link to `/generate#ref=N`; `/prompt/12` has the adapt link; the sitemap has no `/login` or `/register`.
+- In Chrome, `https://www.aitasvir.com/generate#ref=12` shows the tool with reference #00012.
+- Not checked live: mobile width, the copy button, the header link clearing the reference.
+
+### Quality audit (`kalite-denetimi`, 2027-01-02, commit `209e4f8`)
+- Score 46/100, grade D. The report is `QUALITY_REPORT.md` in the project root: untracked and listed in `.git/info/exclude`. Do not commit it and do not copy it here.
+- None of its findings came from PR 19.
+- Tests were not run in the audit. The Vercel Node version is not verified.
 
 ### Changed
 - `/generate` is the "Prompt Uyarlama Aracı": `components/generate/AdaptTool.tsx` (client) + `lib/adaptPrompt.ts` (`ADAPT_OPTIONS`, `composeAdaptedPrompt`, no imports, no model call). Self-check: `node scripts/check_adapt_prompt.mjs`.
@@ -26,7 +37,7 @@ Branch `feat/adapt-tool-no-login`, commit `28920cd`, PR https://github.com/botfu
 - Text review of the new Turkish copy by the `metin-bakis` agent: one unsourced usage claim in the blog post and the lines that implied video prompts can be adapted were reworded; the "Gün batımı" option now sends "warm sunset light". Left as is: the blog post has no Turkish characters (whole post, older than this work).
 
 ### Not checked / left as is
-- Vercel preview and the live site.
+- The Vercel preview (needs login). The live site was checked after the merge, see above.
 - `AuthProvider` still wraps the app in `app/layout.tsx`, so the auth SDK loads on every page. Separate cleanup.
 - With login gone there is no sign-in path for the admin pages.
 - A failed `/api/prompts` request shows "Prompt bulunamadı."; the status texts have no live region; the reference box is not keyboard-focusable.
@@ -36,10 +47,14 @@ Branch `feat/adapt-tool-no-login`, commit `28920cd`, PR https://github.com/botfu
 - `gemini` CLI is not installed on this machine; `agy` is, and it refuses shell commands in print mode, so the prompt must tell it to use only its file-read tool.
 
 ### Next steps
-1. Cenk's yes on PR 19, then merge (repo is public), live check: homepage has no login button, a card link opens the tool, parked routes 503.
-2. Ask Cenk once whether to run `kalite-denetimi` before it goes live.
-3. Small visible bugs listed under "Open findings" below.
-4. Later: remove `AuthProvider` and the parked code; analytics without cookies; Turkish name, description and category per card.
+1. Update `next` and `eslint-config-next` to 16.5.3 in its own PR (lockfile has 16.2.7); run `next build` and both check scripts.
+2. `src/data/prompts.ts`: a database error returns an empty list, which can then be cached; make it throw.
+3. Remove the unused `/api/image-proxy` route; update README and `public/llms.txt`, which still describe credits, the generator and login.
+4. Add a `test` script and a PR workflow for lint, `tsc`, `scripts/test_prompts_api.mjs` and `scripts/check_adapt_prompt.mjs`.
+5. Small visible bugs listed under "Open findings" below.
+6. Later: remove `AuthProvider`, the parked code and the packages only it uses; rename `middleware.ts` to `proxy.ts`; analytics without cookies; Turkish name, description and category per card.
+
+Untracked files that appeared during this session and are not from it: `exports/imageless_deleted_931_backup_2027-01-02.json`, `scripts/score6_queue.json`. Left alone.
 
 ## Session 2027-01-01: site review, payments parked, video feed split
 
