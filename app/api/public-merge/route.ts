@@ -1,10 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextResponse } from 'next/server';
+import { MAINTENANCE_API_ENABLED } from '@/src/lib/flags';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://supabase.turklawai.com';
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY; 
 
 export async function GET() {
+    if (!MAINTENANCE_API_ENABLED) {
+        return NextResponse.json({ error: 'Bu özellik şu an kapalı' }, { status: 503 });
+    }
+
     if (!supabaseKey) {
         return NextResponse.json({ error: 'Service Role Key missing in environment' }, { status: 500 });
     }

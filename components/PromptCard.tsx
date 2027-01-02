@@ -7,7 +7,6 @@ import {
   Copy,
   Zap,
   Check,
-  Eye,
   Share2,
   Bookmark,
   Bot,
@@ -15,8 +14,6 @@ import {
 } from "lucide-react";
 import { Prompt } from "@/src/data/prompts";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/contexts/AuthContext";
-import { GhostSignupModal } from "./GhostSignupModal";
 import { resolvePromptModel } from "@/lib/modelHelper";
 import { isVideoPrompt } from "@/src/data/filter";
 import { ImageLightboxModal } from "./ImageLightboxModal";
@@ -52,10 +49,8 @@ export function PromptCard({
   isFavorite,
   onToggleFavorite,
 }: PromptCardProps) {
-  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<"prompt" | "original">("prompt");
   const [copied, setCopied] = useState(false);
-  const [showGhostModal, setShowGhostModal] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -75,45 +70,12 @@ export function PromptCard({
     : null;
 
   const handleCopy = async () => {
-    if (!user) {
-      setShowGhostModal(true);
-      return;
-    }
-
     try {
-      // 1. Check download limit
-      const checkRes = await fetch("/api/security?type=download");
-      const { allowed } = await checkRes.json();
-
-      if (!allowed) {
-        alert(
-          "Günlük prompt kopyalama limitinize (20) ulaştınız. Lütfen yarın tekrar deneyin.",
-        );
-        return;
-      }
-
-      // 2. Perform copy
       await navigator.clipboard.writeText(prompt.prompt);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-
-      // 3. Increment download count (async in background)
-      fetch("/api/security", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Nano-Secure-Token": "nano-studio-v2-secure-2026",
-        },
-        body: JSON.stringify({ type: "increment_download" }),
-      }).catch((err) =>
-        console.error("Error incrementing download count:", err),
-      );
     } catch (error) {
       console.error("Copy operation failed:", error);
-      // Fallback: Copy anyway if security check fails (for UX)
-      navigator.clipboard.writeText(prompt.prompt);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     }
   };
 
@@ -296,38 +258,13 @@ export function PromptCard({
           <div
             className={cn(
               "bg-gray-50 border-2 border-brand-black p-3 font-mono text-xs md:text-sm text-gray-600 leading-relaxed rounded-none relative transition-all duration-200",
-              activeTab === "prompt" && user && isExpanded ? "h-auto min-h-[8rem]" : "h-32 overflow-hidden"
+              activeTab === "prompt" && isExpanded ? "h-auto min-h-[8rem]" : "h-32 overflow-hidden"
             )}
           >
             {activeTab === "prompt" ? (
-              user ? (
-                <div className={cn(!isExpanded && isLongPrompt && "line-clamp-4")}>
-                  {prompt.prompt}
-                </div>
-              ) : (
-                <>
-                  {/* Blurred content for non-users */}
-                  <div
-                    className="blur-[6px] select-none pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    {prompt.prompt.substring(0, 200)}...
-                  </div>
-                  {/* Overlay with login prompt */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm">
-                    <Eye className="w-6 h-6 mb-2 text-gray-400" />
-                    <p className="text-center text-sm font-bold text-gray-600 mb-2">
-                      Promptu görmek için giriş yapın
-                    </p>
-                    <button
-                      onClick={() => setShowGhostModal(true)}
-                      className="px-4 py-1 bg-brand-black text-white text-xs font-bold uppercase hover:bg-brand-yellow hover:text-brand-black transition-colors"
-                    >
-                      Giriş Yap
-                    </button>
-                  </div>
-                </>
-              )
+              <div className={cn(!isExpanded && isLongPrompt && "line-clamp-4")}>
+                {prompt.prompt}
+              </div>
             ) : (
               <div className="flex flex-col items-center justify-center h-full gap-2 text-center">
                 <p>Orijinal kaynak için butona tıklayın.</p>
@@ -336,7 +273,7 @@ export function PromptCard({
             )}
 
             {/* "Daha Fazla Göster" / "Daha Az Göster" Butonu */}
-            {activeTab === "prompt" && user && isLongPrompt && (
+            {activeTab === "prompt" && isLongPrompt && (
               <>
                 {!isExpanded && (
                   <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-gray-50 to-transparent pointer-events-none" />
@@ -376,13 +313,15 @@ export function PromptCard({
             )}
           </button>
 
-          <Link
-            href={`/generate?prompt=${encodeURIComponent(prompt.prompt)}`}
-            className="w-12 flex items-center justify-center bg-brand-purple text-white border-2 border-brand-black hover:bg-brand-yellow hover:text-brand-black transition-all shadow-none hover:shadow-neo active:translate-y-[1px] active:shadow-none rounded-none"
-            title="Bu prompt ile görsel oluştur"
-          >
-            <Zap className="w-5 h-5" />
-          </Link>
+          {cardNumber && !isVideoPrompt(prompt) && (
+            <Link
+              href={`/generate#ref=${prompt.displayNumber}`}
+              className="w-12 flex items-center justify-center bg-brand-purple text-white border-2 border-brand-black hover:bg-brand-yellow hover:text-brand-black transition-all shadow-none hover:shadow-neo active:translate-y-[1px] active:shadow-none rounded-none"
+              title="Bu promptu uyarla"
+            >
+              <Zap className="w-5 h-5" />
+            </Link>
+          )}
 
           <button
             className="w-12 flex items-center justify-center bg-white border-2 border-brand-black hover:bg-gray-100 transition-all shadow-none hover:shadow-neo active:translate-y-[1px] active:shadow-none rounded-none"
@@ -405,11 +344,6 @@ export function PromptCard({
           </button>
         </div>
       </div>
-
-      <GhostSignupModal
-        isOpen={showGhostModal}
-        onClose={() => setShowGhostModal(false)}
-      />
 
       <ImageLightboxModal
         isOpen={isLightboxOpen}

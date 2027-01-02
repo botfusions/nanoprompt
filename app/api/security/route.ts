@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { MAINTENANCE_API_ENABLED } from '@/src/lib/flags';
 import { checkRateLimit, sendTelegramAlert, checkDownloadLimit, incrementDownloadCount } from '@/src/lib/security';
 
 /**
  * Security Check API - Rate limit and Download limit verification endpoint
  */
 export async function GET(request: NextRequest) {
+    if (!MAINTENANCE_API_ENABLED) {
+        return NextResponse.json({ error: 'Bu özellik şu an kapalı' }, { status: 503 });
+    }
+
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0] ||
         request.headers.get('x-real-ip') ||
         'unknown';
@@ -45,6 +50,10 @@ export async function GET(request: NextRequest) {
  * POST - Report suspicious activity or increment download count
  */
 export async function POST(request: NextRequest) {
+    if (!MAINTENANCE_API_ENABLED) {
+        return NextResponse.json({ error: 'Bu özellik şu an kapalı' }, { status: 503 });
+    }
+
     // SECURITY LAYER 2: Token verification to prevent bot-spamming
     const secureToken = request.headers.get('X-Nano-Secure-Token');
     if (secureToken !== 'nano-studio-v2-secure-2026' && process.env.NODE_ENV === 'production') {
